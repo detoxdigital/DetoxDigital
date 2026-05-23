@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detox Digital — Detox Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --verde: #2D6A4F;
+    --verde-claro: #74C69D;
+    --creme: #F8F4EE;
+    --terra: #8B5E3C;
+    --texto: #1A1A1A;
+    --cinza: #6B6B6B;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--creme); color: var(--texto); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(248,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(45,106,79,0.12);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--verde); letter-spacing: -0.5px; }
+  .logo span { color: var(--terra); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { text-decoration: none; font-size: 0.88rem; font-weight: 500; color: var(--cinza); letter-spacing: 0.02em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--verde); }
+  .nav-btn {
+    background: var(--verde); color: #fff; border: none; padding: 0.6rem 1.5rem;
+    border-radius: 100px; font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .nav-btn:hover { background: #1e4d39; }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(45,106,79,0.12); color: var(--verde);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--texto);
+  }
+  .hero h1 em { color: var(--verde); font-style: normal; }
+  .hero p {
+    font-size: 1.05rem; line-height: 1.8; color: var(--cinza);
+    max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--verde); color: #fff; border: none; padding: 0.9rem 2rem;
+    border-radius: 100px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #1e4d39; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--verde); border: 1.5px solid var(--verde);
+    padding: 0.9rem 2rem; border-radius: 100px; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(45,106,79,0.06); }
+
+  .hero-right {
+    background: var(--verde);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(116,198,157,0.15); border-radius: 50%;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: rgba(116,198,157,0.1); border-radius: 50%;
+  }
+  .phone-mockup {
+    width: 200px; height: 380px;
+    background: #0a0a0a; border-radius: 36px;
+    border: 6px solid #2a2a2a;
+    position: relative; z-index: 2; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 22px; background: #0a0a0a;
+    border-radius: 0 0 14px 14px; z-index: 10;
+  }
+  .phone-screen { width: 100%; height: 100%; position: relative; overflow: hidden; }
+  .feed {
+    position: absolute; top: 0; left: 0; width: 100%;
+    animation: scrollFeed 12s ease-in-out infinite;
+  }
+  @keyframes scrollFeed {
+    0%   { transform: translateY(0); }
+    18%  { transform: translateY(0); }
+    28%  { transform: translateY(-374px); }
+    46%  { transform: translateY(-374px); }
+    56%  { transform: translateY(-748px); }
+    74%  { transform: translateY(-748px); }
+    84%  { transform: translateY(-1122px); }
+    96%  { transform: translateY(-1122px); }
+    100% { transform: translateY(-1122px); }
+  }
+  .video-card { width: 188px; height: 374px; position: relative; overflow: hidden; flex-shrink: 0; }
+  .vid-bg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+  .vc1 .vid-bg { background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); }
+  .vc2 .vid-bg { background: linear-gradient(160deg, #2d1b33 0%, #1a0a2e 40%, #4a1942 100%); }
+  .vc3 .vid-bg { background: linear-gradient(160deg, #0d2b1d 0%, #1a4a2a 40%, #0a1f12 100%); }
+  .vc4 .vid-bg { background: linear-gradient(160deg, #2b1a0d 0%, #4a2a0a 40%, #1f0a00 100%); }
+  .vid-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.4; }
+  .vid-line { position: absolute; height: 2px; background: rgba(255,255,255,0.3); border-radius: 2px; animation: scanLine 2s linear infinite; }
+  @keyframes scanLine {
+    0% { top: -10px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  .vid-ui {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 0.8rem 0.6rem 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  }
+  .vid-user { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+  .vid-avatar { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #fff; flex-shrink: 0; }
+  .vid-username { font-size: 0.6rem; color: #fff; font-weight: 600; }
+  .vid-desc { font-size: 0.52rem; color: rgba(255,255,255,0.8); line-height: 1.4; margin-bottom: 0.4rem; }
+  .vid-music { font-size: 0.48rem; color: rgba(255,255,255,0.6); }
+  .vid-actions { position: absolute; right: 6px; bottom: 60px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .action { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .action-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+  .action span { font-size: 0.45rem; color: #fff; }
+  .progress-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.2); }
+  .progress-fill { height: 100%; background: #fff; border-radius: 2px; animation: progressAnim 12s linear infinite; }
+  @keyframes progressAnim {
+    0%   { width: 0%; } 18%  { width: 100%; }
+    18.1%{ width: 0%; } 36%  { width: 100%; }
+    36.1%{ width: 0%; } 54%  { width: 100%; }
+    54.1%{ width: 0%; } 72%  { width: 100%; }
+    72.1%{ width: 0%; } 100% { width: 80%; }
+  }
+  .notifs-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 5; }
+  .notif-pop {
+    position: absolute; left: 6px; right: 6px;
+    background: rgba(30,30,30,0.92);
+    border-radius: 10px; padding: 7px 9px;
+    display: flex; align-items: center; gap: 6px;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    transform: translateY(-80px); opacity: 0;
+  }
+  .notif-pop.n1 { top: 28px; animation: popIn 12s ease infinite; animation-delay: 2s; }
+  .notif-pop.n2 { top: 28px; animation: popIn 12s ease infinite; animation-delay: 5.5s; }
+  .notif-pop.n3 { top: 28px; animation: popIn 12s ease infinite; animation-delay: 9s; }
+  @keyframes popIn {
+    0%   { transform: translateY(-80px); opacity: 0; }
+    5%   { transform: translateY(0); opacity: 1; }
+    20%  { transform: translateY(0); opacity: 1; }
+    28%  { transform: translateY(-80px); opacity: 0; }
+    100% { transform: translateY(-80px); opacity: 0; }
+  }
+  .notif-app-icon { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-body p { font-size: 0.55rem; color: rgba(255,255,255,0.5); margin-bottom: 1px; }
+  .notif-body span { font-size: 0.58rem; color: rgba(255,255,255,0.9); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .notif-time { font-size: 0.45rem; color: rgba(255,255,255,0.35); flex-shrink: 0; }
+  .thumb-pulse { animation: thumbPulse 1.5s ease-in-out infinite; display: inline-block; }
+  @keyframes thumbPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  .scroll-hint { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; animation: hintFade 12s ease infinite; }
+  @keyframes hintFade { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.3; } }
+  .hint-finger { font-size: 1.1rem; animation: swipeUp 2s ease-in-out infinite; }
+  @keyframes swipeUp { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(-8px); } }
+  .hint-line { width: 2px; height: 30px; background: linear-gradient(to bottom, rgba(116,198,157,0.8), transparent); border-radius: 2px; }
+  .phone-label { margin-top: 2rem; text-align: center; z-index: 2; }
+  .phone-label p { font-size: 0.85rem; color: var(--verde-claro); font-weight: 500; }
+  .phone-label small { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 0; border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .stat { padding: 2.5rem; text-align: center; border-right: 1px solid rgba(0,0,0,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat h3 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--verde); font-weight: 900; }
+  .stat p { font-size: 0.85rem; color: var(--cinza); margin-top: 0.3rem; }
+
+  .section { padding: 6rem 5rem; }
+  .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 1rem; }
+  .section h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 3.5rem; max-width: 500px; }
+
+  .servicos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .servico-card {
+    background: #fff; border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .servico-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(45,106,79,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .servico-card h4 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.6rem; }
+  .servico-card p { font-size: 0.85rem; color: var(--cinza); line-height: 1.7; }
+  .servico-card .preco {
+    margin-top: 1.5rem; font-size: 0.8rem; color: var(--verde); font-weight: 500;
+    display: inline-block; background: rgba(45,106,79,0.08);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+  }
+
+  .como { background: var(--verde); padding: 6rem 5rem; }
+  .como .section-label { color: var(--verde-claro); }
+  .como h2 { color: #fff; }
+  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+  .step { text-align: center; }
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--verde-claro); color: #fff;
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
+  }
+  .step h4 { font-size: 0.95rem; font-weight: 500; color: #fff; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  .depo-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+  .depo {
+    background: #fff; border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 20px; padding: 2rem;
+  }
+  .depo-text { font-size: 0.95rem; line-height: 1.8; color: var(--texto); margin-bottom: 1.5rem; font-style: italic; }
+  .depo-autor { display: flex; align-items: center; gap: 0.8rem; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--verde-claro); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; color: #fff; }
+  .depo-autor div p { font-size: 0.88rem; font-weight: 500; }
+  .depo-autor div small { font-size: 0.78rem; color: var(--cinza); }
+  .stars { color: #F59E0B; font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  .cta {
+    background: var(--creme); padding: 6rem 5rem; text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.07);
+  }
+  .cta h2 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; margin-bottom: 1rem; }
+  .cta h2 em { color: var(--verde); font-style: normal; }
+  .cta p { color: var(--cinza); font-size: 1.05rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+
+  footer {
+    background: #1A1A1A; color: rgba(255,255,255,0.5);
+    padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+  footer .logo { color: var(--verde-claro); }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; margin-left: 1.5rem; }
+  footer a:hover { color: rgba(255,255,255,0.7); }
+
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Detox<span>Digital</span></div>
+  <ul>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+  </ul>
+  <button class="nav-btn" onclick="window.open('https://wa.me/5511999999999?text=Oi!%20Quero%20agendar%20uma%20sess%C3%A3o%20gratuita%20da%20DetoxDigital%20%F0%9F%8C%B1','_blank')">Agendar sessão</button>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="tag">Bem-vindo ao silêncio</div>
+    <h1>Desconecte.<br>Reconecte com<br><em>você mesmo.</em></h1>
+    <p>Programas personalizados de detox digital para quem quer recuperar o foco, a presença e a paz de verdade — sem abrir mão da tecnologia para sempre.</p>
+    <div class="btns">
+      <button class="btn-primary" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Começar agora</button>
+      <button class="btn-secondary" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Ver programas</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="phone-mockup">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="feed">
+          <div class="video-card vc1">
+            <div class="vid-bg"></div>
+            <div class="vid-lines">
+              <div class="vid-line" style="width:60%;left:20%;animation-delay:0s;animation-duration:1.8s"></div>
+              <div class="vid-line" style="width:40%;left:10%;animation-delay:0.6s;animation-duration:2.2s"></div>
+              <div class="vid-line" style="width:75%;left:5%;animation-delay:1.2s;animation-duration:1.6s"></div>
+            </div>
+            <div class="vid-actions">
+              <div class="action"><div class="action-icon"><span class="thumb-pulse">❤️</span></div><span>248k</span></div>
+              <div class="action"><div class="action-icon">💬</div><span>3.2k</span></div>
+              <div class="action"><div class="action-icon">↗️</div><span>Salvar</span></div>
+            </div>
+            <div class="vid-ui">
+              <div class="vid-user">
+                <div class="vid-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)"></div>
+                <span class="vid-username">@vida.digital</span>
+              </div>
+              <div class="vid-desc">Você sabia que gasta 6h por dia no celular? 😰 #detox</div>
+              <div class="vid-music">♪ Lo-fi chill beats</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="video-card vc2">
+            <div class="vid-bg"></div>
+            <div class="vid-lines">
+              <div class="vid-line" style="width:80%;left:5%;animation-delay:0.3s;animation-duration:2s"></div>
+              <div class="vid-line" style="width:50%;left:25%;animation-delay:0.9s;animation-duration:1.7s"></div>
+            </div>
+            <div class="vid-actions">
+              <div class="action"><div class="action-icon">❤️</div><span>1.1M</span></div>
+              <div class="action"><div class="action-icon">💬</div><span>18k</span></div>
+              <div class="action"><div class="action-icon">↗️</div><span>Salvar</span></div>
+            </div>
+            <div class="vid-ui">
+              <div class="vid-user">
+                <div class="vid-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"></div>
+                <span class="vid-username">@bem.estar.hoje</span>
+              </div>
+              <div class="vid-desc">Fiz 7 dias sem redes sociais e isso aconteceu... 🧘‍♀️</div>
+              <div class="vid-music">♪ Nature sounds</div>
+            </div>
+          </div>
+          <div class="video-card vc3">
+            <div class="vid-bg"></div>
+            <div class="vid-lines">
+              <div class="vid-line" style="width:55%;left:15%;animation-delay:0.1s;animation-duration:2.1s"></div>
+              <div class="vid-line" style="width:70%;left:8%;animation-delay:0.7s;animation-duration:1.9s"></div>
+            </div>
+            <div class="vid-actions">
+              <div class="action"><div class="action-icon">❤️</div><span>89k</span></div>
+              <div class="action"><div class="action-icon">💬</div><span>542</span></div>
+              <div class="action"><div class="action-icon">↗️</div><span>Salvar</span></div>
+            </div>
+            <div class="vid-ui">
+              <div class="vid-user">
+                <div class="vid-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"></div>
+                <span class="vid-username">@Detoxdigital</span>
+              </div>
+              <div class="vid-desc">Detox digital não é largar o celular pra sempre 🌱</div>
+              <div class="vid-music">♪ Acoustic morning</div>
+            </div>
+          </div>
+          <div class="video-card vc4">
+            <div class="vid-bg"></div>
+            <div class="vid-lines">
+              <div class="vid-line" style="width:65%;left:10%;animation-delay:0.4s;animation-duration:2.3s"></div>
+              <div class="vid-line" style="width:45%;left:30%;animation-delay:1s;animation-duration:1.5s"></div>
+            </div>
+            <div class="vid-actions">
+              <div class="action"><div class="action-icon">❤️</div><span>412k</span></div>
+              <div class="action"><div class="action-icon">💬</div><span>7.8k</span></div>
+              <div class="action"><div class="action-icon">↗️</div><span>Salvar</span></div>
+            </div>
+            <div class="vid-ui">
+              <div class="vid-user">
+                <div class="vid-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140)"></div>
+                <span class="vid-username">@tech.pausa</span>
+              </div>
+              <div class="vid-desc">Notificações controlam sua vida? Veja como parar ⛔📱</div>
+              <div class="vid-music">♪ Soft piano</div>
+            </div>
+          </div>
+        </div>
+        <div class="notifs-overlay">
+          <div class="notif-pop n1">
+            <div class="notif-app-icon" style="background:#E34B4B">📷</div>
+            <div class="notif-body"><p>Instagram</p><span>fulano curtiu sua foto</span></div>
+            <span class="notif-time">agora</span>
+          </div>
+          <div class="notif-pop n2">
+            <div class="notif-app-icon" style="background:#25D366">💬</div>
+            <div class="notif-body"><p>WhatsApp • Família 👨‍👩‍👧</p><span>Mãe: você viu o que eu te mandei?</span></div>
+            <span class="notif-time">agora</span>
+          </div>
+          <div class="notif-pop n3">
+            <div class="notif-app-icon" style="background:#1877F2">👍</div>
+            <div class="notif-body"><p>Facebook</p><span>15 pessoas curtiram sua publicação</span></div>
+            <span class="notif-time">agora</span>
+          </div>
+        </div>
+        <div class="scroll-hint">
+          <div class="hint-line"></div>
+          <div class="hint-finger">👆</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">
+      <p>Isso tudo acontece todo dia.</p>
+      <small>A gente te ajuda a pausar.</small>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <h3>6h</h3>
+    <p>tempo médio de tela por dia no Brasil</p>
+  </div>
+  <div class="stat">
+    <h3>+340</h3>
+    <p>pessoas transformadas pelos nossos programas</p>
+  </div>
+  <div class="stat">
+    <h3>87%</h3>
+    <p>relatam melhora no sono na primeira semana</p>
+  </div>
+</div>
+
+<section class="section" id="servicos">
+  <div class="section-label">O que oferecemos</div>
+  <h2>Programas feitos para o seu ritmo</h2>
+  <div class="servicos-grid">
+    <div class="servico-card">
+      <div class="card-icon">🌱</div>
+      <h4>Detox Fim de Semana</h4>
+      <p>48 horas guiadas para desacelerar. Ideal para quem quer sentir o que é a presença real sem pressão.</p>
+      <span class="preco">A partir de R$ 197</span>
+    </div>
+    <div class="servico-card">
+      <div class="card-icon">🌿</div>
+      <h4>Programa 21 Dias</h4>
+      <p>Redesenhe sua relação com a tecnologia. Rotinas, rituais e suporte semanal com nossa equipe.</p>
+      <span class="preco">A partir de R$ 497</span>
+    </div>
+    <div class="servico-card">
+      <div class="card-icon">🌳</div>
+      <h4>Detox Corporativo</h4>
+      <p>Para equipes e empresas que querem mais foco, menos burnout e reuniões que terminam no horário.</p>
+      <span class="preco">Sob consulta</span>
+    </div>
+    <div class="servico-card">
+      <div class="card-icon">🧘</div>
+      <h4>Sessão Individual</h4>
+      <p>Consulta de diagnóstico do seu consumo digital com plano de ação personalizado.</p>
+      <span class="preco">R$ 89 / sessão</span>
+    </div>
+    <div class="servico-card">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <h4>Família Conectada</h4>
+      <p>Crianças, adolescentes e pais. Aprenda a usar a tecnologia com intenção dentro de casa.</p>
+      <span class="preco">A partir de R$ 297</span>
+    </div>
+    <div class="servico-card">
+      <div class="card-icon">📔</div>
+      <h4>Kit Diário Offline</h4>
+      <p>Diário, cards de desafio e guia de rituais para praticar o desapego digital todos os dias.</p>
+      <span class="preco">R$ 49</span>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como-funciona">
+  <div class="section-label">Processo</div>
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Diagnóstico</h4>
+      <p>Mapeamos seu consumo digital e identificamos os gatilhos que te prendem à tela.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Plano personalizado</h4>
+      <p>Montamos um programa realista, do seu jeito, sem radicalismos desnecessários.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Suporte ativo</h4>
+      <p>Você não fica sozinho. Check-ins, comunidade e materiais de apoio durante todo o processo.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Nova relação</h4>
+      <p>Uso consciente, com intenção. Tecnologia como ferramenta, não como hábito automático.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="depoimentos">
+  <div class="section-label">Depoimentos</div>
+  <h2>Quem já desconectou</h2>
+  <div class="depo-grid">
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p class="depo-text">"Parecia impossível ficar um fim de semana sem o celular. Mas depois do programa eu percebi o quanto eu tava perdendo de estar presente de verdade. Recomendo demais."</p>
+      <div class="depo-autor">
+        <div class="avatar">AM</div>
+        <div><p>Ana Mello</p><small>Professora, São Paulo</small></div>
+      </div>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p class="depo-text">"Fiz o programa de 21 dias e meu sono melhorou na primeira semana. Não tô dizendo que larguei tudo, mas aprendi a escolher quando usar — isso mudou tudo."</p>
+      <div class="depo-autor">
+        <div class="avatar">RC</div>
+        <div><p>Rafael Costa</p><small>Designer, Belo Horizonte</small></div>
+      </div>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p class="depo-text">"Trouxemos o Detox Digital para nossa empresa e o impacto foi imediato. As reuniões ficaram menores, o foco voltou. Parece simples, mas faz diferença gigante."</p>
+      <div class="depo-autor">
+        <div class="avatar">FL</div>
+        <div><p>Fernanda Lima</p><small>Diretora de RH, startup de tecnologia</small></div>
+      </div>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p class="depo-text">"Comprei o Kit Offline achando que era bobagem. Errei feio. Virou minha rotina matinal inteira e hoje consigo trabalhar por horas sem abrir o Instagram."</p>
+      <div class="depo-autor">
+        <div class="avatar">BT</div>
+        <div><p>Bruno Teixeira</p><small>Fotógrafo, Curitiba</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Pronto para <em>pausar</em>?</h2>
+  <p>A tela vai continuar existindo. O que muda é a sua relação com ela. Dá pra começar hoje, em 5 minutos.</p>
+  <button class="btn-primary" style="font-size:1rem; padding: 1rem 2.5rem;" onclick="window.open('https://wa.me/5511999999999?text=Oi!%20Quero%20agendar%20meu%20diagn%C3%B3stico%20gratuito%20da%20DetoxDigital%20%F0%9F%8C%B1','_blank')">Agendar diagnóstico gratuito</button>
+</section>
+
+<footer>
+  <div class="logo" style="font-family:'Playfair Display',serif; font-weight:700;">DetoxDigital</div>
+  <div>
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Contato</a>
+    <a href="#">Política de privacidade</a>
+  </div>
+</footer>
+
+</body>
+</html>
